@@ -1,0 +1,314 @@
+{
+	"info": {
+		"_postman_id": "secure-student-detection-api",
+		"name": "Secure Student Detection API",
+		"description": "Complete API collection for Secure Student Detection Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"collegePin\": \"1234567890\",\n  \"name\": \"John Doe\",\n  \"department\": \"Computer Science\",\n  \"branch\": \"CSE\",\n  \"batch\": \"2024\",\n  \"village\": \"Sample Village\",\n  \"mandal\": \"Sample Mandal\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"9876543210\",\n  \"passedOutYear\": 2024,\n  \"profileImage\": \"https://via.placeholder.com/150\",\n  \"password\": \"password12\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new student. College PIN and password must be exactly 10 characters."
+					}
+				},
+				{
+					"name": "Login Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"collegePin\": \"{{collegePin}}\",\n  \"password\": \"password12\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login as a student using college PIN and password."
+					}
+				}
+			]
+		},
+		{
+			"name": "QR Code",
+			"item": [
+				{
+					"name": "Generate QR Code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/qr/generate/{{collegePin}}/{{deviceId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"qr",
+								"generate",
+								"{{collegePin}}",
+								"{{deviceId}}"
+							]
+						},
+						"description": "Generate QR code URL and base64 image for a student. QR code is valid for 12 hours."
+					}
+				}
+			]
+		},
+		{
+			"name": "QR Scan",
+			"item": [
+				{
+					"name": "Verify QR Code (HTML)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "text/html"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/scan/verify-web?collegePin={{collegePin}}&expiry={{expiry}}&deviceId={{deviceId}}&location={{location}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"scan",
+								"verify-web"
+							],
+							"query": [
+								{
+									"key": "collegePin",
+									"value": "{{collegePin}}"
+								},
+								{
+									"key": "expiry",
+									"value": "{{expiry}}",
+									"description": "Expiry timestamp in milliseconds"
+								},
+								{
+									"key": "deviceId",
+									"value": "{{deviceId}}",
+									"disabled": true
+								},
+								{
+									"key": "location",
+									"value": "{{location}}",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Verify QR code and return HTML page with student details. This is the default response for browser requests."
+					}
+				},
+				{
+					"name": "Verify QR Code (JSON)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/scan/verify-web?collegePin={{collegePin}}&expiry={{expiry}}&deviceId={{deviceId}}&location={{location}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"scan",
+								"verify-web"
+							],
+							"query": [
+								{
+									"key": "collegePin",
+									"value": "{{collegePin}}"
+								},
+								{
+									"key": "expiry",
+									"value": "{{expiry}}"
+								},
+								{
+									"key": "deviceId",
+									"value": "{{deviceId}}",
+									"disabled": true
+								},
+								{
+									"key": "location",
+									"value": "{{location}}",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Verify QR code and return JSON response with student details."
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get All Students",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/students",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"students"
+							]
+						},
+						"description": "Get all registered students."
+					}
+				},
+				{
+					"name": "Get All Scan Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/scan-logs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"scan-logs"
+							]
+						},
+						"description": "Get all QR scan logs."
+					}
+				},
+				{
+					"name": "Get Scan Logs by Student",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/scan-logs/{{collegePin}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"scan-logs",
+								"{{collegePin}}"
+							]
+						},
+						"description": "Get scan logs for a specific student by college PIN."
+					}
+				},
+				{
+					"name": "Delete Student",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/admin/students/{{studentId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"students",
+								"{{studentId}}"
+							]
+						},
+						"description": "Delete a student by ID."
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8088",
+			"type": "string"
+		},
+		{
+			"key": "collegePin",
+			"value": "1234567890",
+			"type": "string"
+		},
+		{
+			"key": "deviceId",
+			"value": "device123",
+			"type": "string"
+		},
+		{
+			"key": "location",
+			"value": "Building-A",
+			"type": "string"
+		},
+		{
+			"key": "expiry",
+			"value": "1735689600000",
+			"type": "string",
+			"description": "Expiry timestamp in milliseconds. Use: System.currentTimeMillis() + (12L * 60 * 60 * 1000)"
+		},
+		{
+			"key": "studentId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
+
+
+
+
+
+
+
